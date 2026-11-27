@@ -1,6 +1,7 @@
 from datetime import datetime
 
 from mcp.server.fastmcp import FastMCP
+from typing_extensions import TypedDict
 
 server = FastMCP("Transit Wait")
 TIMETABLE = {
@@ -9,8 +10,14 @@ TIMETABLE = {
 }
 
 
+class Departure(TypedDict):
+    route: str
+    departure: str | None
+    wait_minutes: int | None
+
+
 @server.tool()
-def next_departure(route: str, at: str) -> dict:
+def next_departure(route: str, at: str) -> Departure:
     """Find the next departure at or after HH:MM for route M1 or M2."""
     route = route.strip().upper()
     if route not in TIMETABLE:
